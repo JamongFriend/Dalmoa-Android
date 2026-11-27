@@ -43,7 +43,21 @@ class SubscribeHomeFragment : Fragment() {
         observeViewModel()
 
         binding.fabAdd.setOnClickListener {
-            findNavController().navigate(R.id.subscribeAddFragment)
+            SubscribePresetDialogFragment().show(childFragmentManager, "SubscribePresetDialog")
+        }
+
+        // 프리셋 팝업에서 바로 추가했으면 목록 갱신, "새로 만들기"를 눌렀으면 직접 입력 화면으로 이동
+        childFragmentManager.setFragmentResultListener(
+            SubscribePresetDialogFragment.REQUEST_KEY, viewLifecycleOwner
+        ) { _, result ->
+            when (result.getString(SubscribePresetDialogFragment.KEY_ACTION)) {
+                SubscribePresetDialogFragment.ACTION_ADDED -> {
+                    viewModel.loadSubscriptions()
+                    viewModel.loadDashboard()
+                }
+                SubscribePresetDialogFragment.ACTION_CREATE_NEW ->
+                    findNavController().navigate(R.id.subscribeAddFragment)
+            }
         }
 
         binding.cardSummary.setOnClickListener {

@@ -3,6 +3,7 @@ package com.dalmoa.android.data.remote.api
 import com.dalmoa.android.data.remote.dto.subscribe.SubscribeRequest
 import com.dalmoa.android.model.Subscribe
 import com.dalmoa.android.model.SubscribeDashboard
+import com.dalmoa.android.model.SubscribePreset
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -25,6 +26,9 @@ interface SubscribeApi {
         @Query("year") year: Int?,
         @Query("month") month: Int?
     ): Response<SubscribeDashboard>
+
+    @GET("api/subscribe/presets")
+    suspend fun getPresets(): Response<List<SubscribePreset>>
 
     @POST("api/subscribe")
     suspend fun createSubscribe(
